@@ -2,8 +2,9 @@
 
 namespace Samaun\AutoLang;
 
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\ServiceProvider;
+use Samaun\AutoLang\Middleware\SetLocale;
 
 class AutoLangServiceProvider extends ServiceProvider
 {
@@ -16,56 +17,75 @@ class AutoLangServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $sourcePath = __DIR__ . '/../resources/lang';
-        $targetPath = $this->app->resourcePath('lang');
+        $this->installLanguageFiles();
 
-        // Create resources/lang directory
-        if (!File::isDirectory($targetPath)) {
+        $router = $this->app['router'];
+
+        // Register middleware alias
+        $router->aliasMiddleware(
+            'auto.locale',
+            SetLocale::class
+        );
+
+        // Automatically execute middleware on web routes
+        $router->pushMiddlewareToGroup(
+            'web',
+            SetLocale::class
+        );
+
+        // Automatically register package routes
+        $this->loadRoutesFrom(
+            __DIR__ . '/../routes/web.php'
+        );
+
+        // Optional manual publish
+        $this->publishes([
+            __DIR__ . '/../resources/lang'
+            => $this->app->resourcePath('lang'),
+        ], 'auto-lang');
+    }
+
+    protected function installLanguageFiles(): void
+    {
+        $source = __DIR__ . '/../resources/lang';
+        $destination = $this->app->resourcePath('lang');
+
+        if (!File::isDirectory($source)) {
+            return;
+        }
+
+        if (!File::isDirectory($destination)) {
             File::makeDirectory(
-                $targetPath,
+                $destination,
                 0755,
                 true,
                 true
             );
         }
 
-        // Copy language files without overwriting existing files
-        if (File::isDirectory($sourcePath)) {
-            foreach (File::allFiles($sourcePath) as $file) {
-                $relativePath = $file->getRelativePathname();
+        foreach (File::allFiles($source) as $file) {
+            $target = $destination
+                . DIRECTORY_SEPARATOR
+                . $file->getRelativePathname();
 
-                $destination = $targetPath
-                    . DIRECTORY_SEPARATOR
-                    . $relativePath;
+            $directory = dirname($target);
 
-                $directory = dirname($destination);
+            if (!File::isDirectory($directory)) {
+                File::makeDirectory(
+                    $directory,
+                    0755,
+                    true,
+                    true
+                );
+            }
 
-                if (!File::isDirectory($directory)) {
-                    File::makeDirectory(
-                        $directory,
-                        0755,
-                        true,
-                        true
-                    );
-                }
-
-                if (!File::exists($destination)) {
-                    File::copy(
-                        $file->getPathname(),
-                        $destination
-                    );
-                }
+            // Never overwrite user translations
+            if (!File::exists($target)) {
+                File::copy(
+                    $file->getPathname(),
+                    $target
+                );
             }
         }
-
-        $this->loadTranslationsFrom($targetPath);
-
-        // Manual publishing support
-        $this->publishes([
-            $sourcePath => $targetPath,
-        ], 'auto-lang');
-
-        // Load package routes
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
     }
 }

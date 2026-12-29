@@ -1,25 +1,12 @@
 {
     "name": "samaun/laravel-auto-lang",
-    "description": "Automatic multilingual localization package for Laravel",
-    "keywords": [
-        "laravel",
-        "localization",
-        "translation",
-        "multilingual",
-        "language"
-    ],
+    "description": "Automatic language switching and translation for Laravel",
     "type": "library",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Samaun"
-        }
-    ],
     "require": {
-        "php": "^8.2 || ^9.0",
+        "php": "^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6",
         "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0",
-        "illuminate/routing": "^10.0 || ^11.0 || ^12.0 || ^13.0",
-        "illuminate/filesystem": "^10.0 || ^11.0 || ^12.0 || ^13.0"
+        "illuminate/routing": "^10.0 || ^11.0 || ^12.0 || ^13.0"
     },
     "autoload": {
         "psr-4": {
