@@ -1,2 +1,2 @@
 <?php
-return ['welcome' => 'Welcome', 'language' => 'Language'];
+return ['welcome'=>'Welcome','language'=>'Language'];

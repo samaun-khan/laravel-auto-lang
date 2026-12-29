@@ -1,15 +1,13 @@
 {
     "name": "samaun/laravel-auto-lang",
-    "description": "Automatic session-based localization for Laravel",
+    "description": "Automatic multilingual localization for Laravel",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "illuminate/support": "^11.0 || ^12.0",
-        "illuminate/routing": "^11.0 || ^12.0",
-        "illuminate/filesystem": "^11.0 || ^12.0",
-        "illuminate/config": "^11.0 || ^12.0",
-        "illuminate/http": "^11.0 || ^12.0"
+        "php": ">=8.2",
+        "illuminate/support": ">=10.0",
+        "illuminate/routing": ">=10.0",
+        "illuminate/filesystem": ">=10.0"
     },
     "autoload": {
         "psr-4": {
@@ -22,10 +20,5 @@
                 "Samaun\\AutoLang\\AutoLangServiceProvider"
             ]
         }
-    },
-    "authors": [
-        {
-            "name": "Samaun"
-        }
-    ]
+    }
 }

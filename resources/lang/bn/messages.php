@@ -1,2 +1,2 @@
 <?php
-return ['welcome' => 'স্বাগতম', 'language' => 'ভাষা'];
+return ['welcome'=>'স্বাগতম','language'=>'ভাষা'];
